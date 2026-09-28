@@ -1,0 +1,32 @@
+﻿# CMakeList.txt : Top-level CMake project file, do global configuration
+# and include sub-projects here.
+#
+
+cmake_minimum_required(VERSION 3.28)
+
+# Enable Hot Reload for MSVC compilers if supported.
+if (POLICY CMP0141)
+    cmake_policy(SET CMP0141 NEW)
+    set(
+        CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+        "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>"
+    )
+endif()
+
+project("kh2-mcp" LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+
+FetchContent_Declare(
+    mcp-cpp-sdk
+    GIT_REPOSITORY https://github.com/jesspig/modelcontextprotocol-cpp-sdk.git
+    GIT_TAG master
+)
+
+FetchContent_MakeAvailable(mcp-cpp-sdk)
+
+# Include sub-projects.
+add_subdirectory("kh2-mcp")
