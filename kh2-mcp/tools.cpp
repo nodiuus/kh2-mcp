@@ -17,4 +17,12 @@ namespace tools {
 
 		return result;
 	}
+
+	mcp::CallToolResult test_tool(const mcp::RequestContext<mcp::CallToolRequestParams>& ctx) {
+		mcp::CallToolResult result;
+
+		result.content.push_back(mcp::TextContent{ "text", "tool calls work" });
+
+		return result;
+	}
 };
